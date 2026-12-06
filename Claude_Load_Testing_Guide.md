@@ -95,14 +95,14 @@ jobs:
     runs-on: [self-hosted, perf]   # dedicated box — never shared runners
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
       - run: pip install httpx pytest
       - run: pytest Claude_api_contract_tests.py     # contract first: no point loading a broken API
       - run: python Claude_llm_mock_server.py &      # real deployment URL in prod
       - run: python Claude_load_test.py --mode sweep --duration 30 | tee load_results.txt
-      - uses: actions/upload-artifact@v4             # history -> trend -> tuned budgets
+      - uses: actions/upload-artifact@v7             # history -> trend -> tuned budgets
         with: { name: load-${{ github.run_id }}, path: load_results.txt }
 ```
 
